@@ -25,9 +25,15 @@ let package = Package(
   products: [
     .library(name: "UniformTypeIdentifiersFramework", targets: ["UniformTypeIdentifiersFramework"])
   ],
+  dependencies: [
+    .package(path: "../c-framework")
+  ],
   targets: [
     .target(
       name: "UniformTypeIdentifiersFramework",
+      dependencies: [
+        .product(name: "CFramework", package: "c-framework")
+      ],
       publicHeadersPath: "Includes"
     )
   ]
